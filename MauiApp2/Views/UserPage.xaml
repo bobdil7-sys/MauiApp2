@@ -1,0 +1,76 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:MauiApp2.ViewModels"
+             x:Class="MauiApp2.Views.UserPage"
+             FlowDirection="RightToLeft">
+
+	<ContentPage.BindingContext>
+		<viewmodels:UserPageViewModel />
+	</ContentPage.BindingContext>
+
+	<VerticalStackLayout Padding="30" Spacing="15">
+		<Frame CornerRadius="50"
+           HeightRequest="100"
+           WidthRequest="100"
+           HorizontalOptions="Center"
+           Padding="0"
+           IsClippedToBounds="True">
+			<Image Source="{Binding ProfileImageSource}"
+				   Aspect="AspectFill" />
+		</Frame>
+		<Button Text="בחר תמונת פרופיל"
+            Command="{Binding PickImageCommand}"
+            BackgroundColor="LightGray"
+            TextColor="Black" />
+		
+		<Entry Placeholder="שם פרטי" Text="{Binding FirstName, Mode=TwoWay}" />
+		<Entry Placeholder="שם משפחה" Text="{Binding LastName, Mode=TwoWay}" />
+		<Entry Placeholder="אימייל" Text="{Binding Email, Mode=TwoWay}" Keyboard="Email" />
+
+		<Label Text="תאריך לידה:" />
+		<DatePicker Date="{Binding BirthDate, Mode=TwoWay}" Format="dd/MM/yyyy" />
+		
+		<Entry Placeholder="שם משתמש / Nickname"
+			   Text="{Binding NickName, Mode=TwoWay}" />
+		
+		<Grid ColumnDefinitions="*,40" ColumnSpacing="5">
+			<Entry Grid.Column="0"
+				   Placeholder="הזן סיסמה"
+				   Text="{Binding Password, Mode=TwoWay}"
+				   IsPassword="{Binding IsPasswordHidden}" 
+	               HorizontalOptions="FillAndExpand"
+				   HeightRequest="40"
+				   BackgroundColor="LightYellow"
+				   />
+
+			<ImageButton Grid.Column="1"
+						 Source="eye_icon.png"
+						 Command="{Binding TogglePasswordCommand}"
+						 HeightRequest="40"
+						 WidthRequest="40"
+						 VerticalOptions="Center"
+						 Margin="5,0"
+						/>
+		</Grid>
+
+		<Label Text="{Binding PasswordErrorMessage}"
+			   TextColor="Red"
+			   FontSize="12"
+			   IsVisible="{Binding PasswordErrorMessage, Converter={StaticResource StringNotEmptyToBoolConverter}}" />
+		
+		<HorizontalStackLayout Spacing="5">
+			<Label Text="גיל מחושב:" FontAttributes="Bold" />
+			<Label Text="{Binding Age}" />
+		</HorizontalStackLayout>
+
+		<Label Text="{Binding ErrorMessage}"
+               TextColor="Red"
+               IsVisible="{Binding IsErrorVisible}" />
+
+		<Button Text="הרשמה"
+                Command="{Binding RegisterCommand}"
+                BackgroundColor="#512BD4"
+                TextColor="White" />
+	</VerticalStackLayout>
+</ContentPage>
